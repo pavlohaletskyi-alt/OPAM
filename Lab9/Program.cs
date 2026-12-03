@@ -22,6 +22,8 @@ class Program
             Console.WriteLine("2 - Показати таблицю");
             Console.WriteLine("3 - Найбільше значення");
             Console.WriteLine("4 - Дослід: значення і посилання");
+            Console.WriteLine("5 - Видалити за номером");
+            Console.WriteLine("6 - Показати статистику");
             Console.WriteLine("0 - Вийти");
             Console.Write("Ваш вибір: ");
             string choice = Console.ReadLine();
@@ -75,6 +77,37 @@ class Program
                     Console.WriteLine($"prices[0] до виклику: {prices[0]}");
                     ChangeElement(prices);
                     Console.WriteLine($"prices[0] після виклику: {prices[0]}");
+                    break;
+
+                case "5":
+                    if (count == 0)
+                    {
+                        Console.WriteLine("Масив порожній, видаляти нічого.");
+                        break;
+                    }
+                    PrintTable(values, count);
+                    Console.Write("Номер для видалення: ");
+                    if (int.TryParse(Console.ReadLine(), out int removeNumber))
+                    {
+                        // користувач рахує з 1, а масив - з 0
+                        RemoveAt(values, ref count, removeNumber - 1);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Номер має бути цілим числом.");
+                    }
+                    break;
+
+                case "6":
+                    if (count == 0)
+                    {
+                        Console.WriteLine("Масив порожній, статистики немає.");
+                        break;
+                    }
+                    Statistics(values, count, out double sum, out double average);
+                    Console.WriteLine($"Кількість: {count}");
+                    Console.WriteLine($"Сума: {sum:F2}");
+                    Console.WriteLine($"Середнє: {average:F2}");
                     break;
 
                 default:
@@ -150,5 +183,36 @@ class Program
     {
         array[0] = array[0] + 100;
         Console.WriteLine($"  всередині ChangeElement: {array[0]}");
+    }
+
+    // Видаляє елемент з індексом index (з 0), зсуваючи решту вліво
+    static void RemoveAt(double[] values, ref int count, int index)
+    {
+        if (index < 0 || index >= count)
+        {
+            Console.WriteLine("Неправильний номер.");
+            return;
+        }
+
+        for (int i = index; i < count - 1; i++)
+        {
+            values[i] = values[i + 1];
+        }
+
+        count--;
+        values[count] = 0; // очищаємо звільнену комірку
+        Console.WriteLine("Елемент видалено.");
+    }
+
+    // Повертає через out суму та середнє
+    static void Statistics(double[] values, int count, out double sum, out double average)
+    {
+        sum = 0;
+        for (int i = 0; i < count; i++)
+        {
+            sum += values[i];
+        }
+
+        average = count > 0 ? sum / count : 0;
     }
 }
