@@ -20,6 +20,8 @@ class Program
             Console.WriteLine("===== МЕНЮ =====");
             Console.WriteLine("1 - Додати значення");
             Console.WriteLine("2 - Показати таблицю");
+            Console.WriteLine("3 - Найбільше значення");
+            Console.WriteLine("4 - Дослід: значення і посилання");
             Console.WriteLine("0 - Вийти");
             Console.Write("Ваш вибір: ");
             string choice = Console.ReadLine();
@@ -48,6 +50,31 @@ class Program
 
                 case "2":
                     PrintTable(values, count);
+                    break;
+
+                case "3":
+                    FindMax(values, count, out double max, out int maxNumber);
+                    if (count == 0)
+                    {
+                        Console.WriteLine("Масив порожній, найбільшого значення немає.");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Найбільше значення: {max}, його номер: {maxNumber}");
+                    }
+                    break;
+
+                case "4":
+                    int number = 50;
+                    int[] prices = { 50, 70, 90 };
+
+                    Console.WriteLine($"int до виклику: {number}");
+                    ChangeNumber(number);
+                    Console.WriteLine($"int після виклику: {number}");
+
+                    Console.WriteLine($"prices[0] до виклику: {prices[0]}");
+                    ChangeElement(prices);
+                    Console.WriteLine($"prices[0] після виклику: {prices[0]}");
                     break;
 
                 default:
@@ -86,5 +113,42 @@ class Program
         {
             Console.WriteLine($"{i + 1,3} | {values[i],10}");
         }
+    }
+
+    // Повертає через out найбільше значення та його номер (з 1)
+    static void FindMax(double[] values, int count, out double max, out int number)
+    {
+        // порожній набір: номер -1 означає "не знайдено"
+        if (count == 0)
+        {
+            max = 0;
+            number = -1;
+            return;
+        }
+
+        max = values[0];
+        number = 1;
+        for (int i = 1; i < count; i++)
+        {
+            if (values[i] > max)
+            {
+                max = values[i];
+                number = i + 1;
+            }
+        }
+    }
+
+    // int передається копією: у Main нічого не зміниться
+    static void ChangeNumber(int value)
+    {
+        value = value + 100;
+        Console.WriteLine($"  всередині ChangeNumber: {value}");
+    }
+
+    // Масив передається посиланням: елемент зміниться і в Main
+    static void ChangeElement(int[] array)
+    {
+        array[0] = array[0] + 100;
+        Console.WriteLine($"  всередині ChangeElement: {array[0]}");
     }
 }
