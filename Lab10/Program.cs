@@ -27,8 +27,9 @@ namespace ServiceCenter
                 Console.WriteLine("\n=== Сервісний центр ===");
                 Console.WriteLine("1 — Показати всі записи");
                 Console.WriteLine("2 — Додати запис");
+                Console.WriteLine("3 — Заповнити тестовими даними");
                 Console.WriteLine("0 — Вихід");
-                int choice = ReadInt("Ваш вибір: ", 0, 2);
+                int choice = ReadInt("Ваш вибір: ", 0, 3);
 
                 switch (choice)
                 {
@@ -37,6 +38,9 @@ namespace ServiceCenter
                         break;
                     case 2:
                         AddRequest();
+                        break;
+                    case 3:
+                        FillSampleData();
                         break;
                     case 0:
                         Console.WriteLine("До побачення!");
@@ -191,6 +195,40 @@ namespace ServiceCenter
                 return 0; // порожнє сховище — без ділення на нуль
             }
             return CalcTotal(values, n) / n;
+        }
+
+        // ---------- Тестові дані ----------
+        static void FillSampleData()
+        {
+            string[] sampleClients = { "Іваненко О.", "Петренко М.", "Коваль І.", "Шевченко Т.", "Бондар А.", "Мельник Ю." };
+            string[] sampleDevices = { "Lenovo IdeaPad 3", "ASUS VivoBook 15", "HP Pavilion 14", "Acer Aspire 5", "Dell Inspiron 15", "MacBook Air M1" };
+            int[] sampleDays = { 3, 10, 17, 22, 5, 12 };      // день місяця
+            int[] sampleMonths = { 9, 9, 10, 10, 11, 11 };    // місяць
+            double[] sampleCosts = { 850.50, 1200, 450, 2300.75, 600, 3100 };
+            int[] sampleStatuses = { 4, 2, 1, 3, 2, 1 };
+
+            int added = 0;
+            for (int i = 0; i < sampleClients.Length; i++)
+            {
+                if (count == Capacity)
+                {
+                    Console.WriteLine("Сховище заповнене, решту тестових записів не додано.");
+                    break;
+                }
+
+                ids[count] = nextId;
+                clients[count] = sampleClients[i];
+                devices[count] = sampleDevices[i];
+                accepted[count] = new DateTime(2026, sampleMonths[i], sampleDays[i]);
+                costs[count] = sampleCosts[i];
+                statusIds[count] = sampleStatuses[i];
+
+                count++;
+                nextId++;
+                added++;
+            }
+
+            Console.WriteLine($"Додано тестових записів: {added}.");
         }
     }
 }
