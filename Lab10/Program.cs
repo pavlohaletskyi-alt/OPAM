@@ -21,7 +21,28 @@ namespace ServiceCenter
         {
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding = Encoding.UTF8;
-            Console.WriteLine("Сервісний центр");
+
+            while (true)
+            {
+                Console.WriteLine("\n=== Сервісний центр ===");
+                Console.WriteLine("1 — Показати всі записи");
+                Console.WriteLine("2 — Додати запис");
+                Console.WriteLine("0 — Вихід");
+                int choice = ReadInt("Ваш вибір: ", 0, 2);
+
+                switch (choice)
+                {
+                    case 1:
+                        ShowAll();
+                        break;
+                    case 2:
+                        AddRequest();
+                        break;
+                    case 0:
+                        Console.WriteLine("До побачення!");
+                        return;
+                }
+            }
         }
 
         // ---------- Введення з перевіркою ----------
@@ -91,6 +112,85 @@ namespace ServiceCenter
                 }
                 Console.WriteLine("Введіть дату у форматі дд.мм.рррр (від 2000 року і не пізніше сьогодні).");
             }
+        }
+
+        // ---------- Додавання запису ----------
+        static void AddRequest()
+        {
+            // Перевірка на заповненість — ДО введення і запису
+            if (count == Capacity)
+            {
+                Console.WriteLine("Сховище заповнене, видаліть щось зайве.");
+                return;
+            }
+
+            // Спершу збираємо все в локальні змінні...
+            string client = ReadText("Клієнт: ");
+            string device = ReadText("Пристрій: ");
+            DateTime date = ReadDate("Дата прийому (дд.мм.рррр): ");
+            double cost = ReadDouble("Вартість: ", 0, 100000);
+            int status = ReadInt("Код статусу (1–4): ", 1, 4);
+
+            // ...і лише потім пишемо в усі масиви під одним індексом
+            ids[count] = nextId;
+            clients[count] = client;
+            devices[count] = device;
+            accepted[count] = date;
+            costs[count] = cost;
+            statusIds[count] = status;
+
+            count++;
+            nextId++;
+
+            Console.WriteLine($"Додано заявку №{ids[count - 1]}.");
+        }
+
+        // ---------- Виведення таблицею ----------
+        static void ShowAll()
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Записів поки немає.");
+                return;
+            }
+
+            Console.WriteLine($"{"№",4}{"Клієнт",-20}{"Пристрій",-22}{"Дата",12}{"Вартість",12}{"Статус",8}");
+            Console.WriteLine(new string('-', 78));
+
+            for (int i = 0; i < count; i++)
+            {
+                string date = accepted[i].ToString("dd.MM.yyyy");
+                string cost = costs[i].ToString("F2", CultureInfo.InvariantCulture);
+                Console.WriteLine($"{ids[i],4}{clients[i],-20}{devices[i],-22}{date,12}{cost,12}{statusIds[i],8}");
+            }
+
+            Console.WriteLine($"\nЗаписів: {count}.");
+
+            // Виведенням займається той, хто викликає, а не метод підсумку
+            double total = CalcTotal(costs, count);
+            double average = CalcAverage(costs, count);
+            Console.WriteLine($"Загальна вартість ремонтів: {total.ToString("F2", CultureInfo.InvariantCulture)}");
+            Console.WriteLine($"Середня вартість заявки: {average.ToString("F2", CultureInfo.InvariantCulture)}");
+        }
+
+        // ---------- Підсумки (нічого не виводять, лише повертають число) ----------
+        static double CalcTotal(double[] values, int n)
+        {
+            double sum = 0;
+            for (int i = 0; i < n; i++)
+            {
+                sum += values[i];
+            }
+            return sum;
+        }
+
+        static double CalcAverage(double[] values, int n)
+        {
+            if (n == 0)
+            {
+                return 0; // порожнє сховище — без ділення на нуль
+            }
+            return CalcTotal(values, n) / n;
         }
     }
 }
