@@ -30,9 +30,8 @@ namespace Pizzeria
                      break;
                  case "2":
                  case "3":
-                     Console.WriteLine("Поки не зроблено.");
+                     ShowOrdersTable();
                      Pause();
-                     break;
                     case "0":
                         running = false;
                         Console.WriteLine("До побачення.");
