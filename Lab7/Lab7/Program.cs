@@ -24,12 +24,15 @@ namespace Pizzeria
 
                 switch (choice)
                 {
-                    case "1":
-                    case "2":
-                    case "3":
-                        Console.WriteLine("Поки не зроблено.");
-                        Pause();
-                        break;
+                                     case "1":
+                     ShowAbout();
+                     Pause();
+                     break;
+                 case "2":
+                 case "3":
+                     Console.WriteLine("Поки не зроблено.");
+                     Pause();
+                     break;
                     case "0":
                         running = false;
                         Console.WriteLine("До побачення.");
@@ -47,6 +50,24 @@ namespace Pizzeria
             Console.WriteLine("\nНатисніть будь-яку клавішу...");
             Console.ReadKey(true);
             Console.Clear();
+        }
+
+        static void ShowAbout()
+        {
+            Console.WriteLine("Тема: Піцерія.");
+            Console.WriteLine("Головна сутність: Позиція меню. Полів: 7.");
+            Console.WriteLine("Довідник: Розмір.");
+            Console.WriteLine();
+            Console.WriteLine("Поля сутності «Позиція меню»:");
+            Console.WriteLine("  int    — код");
+            Console.WriteLine("  string — назва");
+            Console.WriteLine("  int    — код розміру (з довідника «Розмір»)");
+            Console.WriteLine("  double — ціна");
+            Console.WriteLine("  int    — час приготування (хв)");
+            Console.WriteLine("  string — склад");
+            Console.WriteLine("  bool   — чи вегетаріанська");
+            Console.WriteLine();
+            Console.WriteLine("Підсумкова величина: середній чек і найпопулярніші позиції.");
         }
     }
 }
